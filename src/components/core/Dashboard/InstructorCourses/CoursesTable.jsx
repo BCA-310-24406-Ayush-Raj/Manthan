@@ -40,7 +40,7 @@ export default function CoursesTable({courses,setCourses}){
     <div className='text-white'>
       <Table>
         <Thead>
-          <Tr className="flex  gap-x-10 border-richblack-800 p-8">
+          <Tr className="border-b border-richblack-800 px-6 py-2">
             <Th className="sm:w-[40%]">
               Courses
             </Th>  
@@ -73,7 +73,7 @@ export default function CoursesTable({courses,setCourses}){
             :(
               
               courses?.map((course)=>(
-                <Tr className="flex gap-x-10 w-full border-richblack-800 p-8"
+                <Tr className="w-full border-b border-richblack-800 px-6 py-8"
                 key={course?._id}>
                     <Td className="flex sm:w-[40%] gap-x-4">
                       <img src={course?.thumbnail} 

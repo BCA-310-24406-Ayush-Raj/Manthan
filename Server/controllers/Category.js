@@ -32,7 +32,12 @@ exports.createCategory = async (req, res) => {
 exports.showAllCategories = async (req, res) => {
 	try {
         console.log("INSIDE SHOW ALL CATEGORIES");
-		const allCategorys = await Category.find({});
+		const allCategorys = await Category.find({})
+			.populate({
+				path: "courses",
+				match: { status: "Published" }
+			})
+			.exec();
 		res.status(200).json({
 			success: true,
 			data: allCategorys,
@@ -56,7 +61,10 @@ exports.categoryPageDetails = async (req, res) => {
       const selectedCategory = await Category.findById(categoryId).populate({
           path: "courses",
           match: { status: "Published" },
-          populate: "ratingAndReviews",
+          populate: [
+            { path: "instructor" },
+            { path: "ratingAndReviews" }
+          ],
         }).exec()
 				console.log("Selected Category:" ,selectedCategory );
 				console.log("Selected Category Negation:",!selectedCategory);
@@ -81,13 +89,17 @@ exports.categoryPageDetails = async (req, res) => {
       const categoriesExceptSelected = await Category.find({
         _id: { $ne: categoryId },
       })
-      let differentCategory = await Category.findOne(
+      let differentCategory = await Category.findById(
         categoriesExceptSelected[getRandomInt(categoriesExceptSelected.length)]
           ._id
       )
         .populate({
           path: "courses",
           match: { status: "Published" },
+          populate: [
+            { path: "instructor" },
+            { path: "ratingAndReviews" }
+          ],
         })
         .exec()
         //console.log("Different COURSE", differentCategory)
@@ -96,9 +108,10 @@ exports.categoryPageDetails = async (req, res) => {
         .populate({
           path: "courses",
           match: { status: "Published" },
-          populate: {
-            path: "instructor",
-        },
+          populate: [
+            { path: "instructor" },
+            { path: "ratingAndReviews" }
+          ],
         })
         .exec()
       const allCourses = allCategories.flatMap((category) => category.courses)

@@ -28,6 +28,7 @@ import VideoDetailsSidebar from "./components/core/ViewCourse/VideoDetailsSideba
 import VideoDetails from "./components/core/ViewCourse/VideoDetails";
 import ViewCourse from "./pages/ViewCourse";
 import Instructor from "./components/core/Dashboard/InstructorDashboard/Instructor";
+import InstructorReport from "./components/core/Dashboard/InstructorReport/index";
 
 
 function App() {
@@ -69,6 +70,7 @@ function App() {
                     <Route path="/dashboard/add-course" element={<AddCourse/>}/>
                     <Route path="/dashboard/edit-course/:courseId" element={<EditCourse/>}/>
                     <Route path="/dashboard/instructor" element={<Instructor/>}/>
+                    <Route path="/dashboard/instructor-report" element={<InstructorReport/>}/>
                   
                 </>
               )

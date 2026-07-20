@@ -47,12 +47,24 @@ export async function buyCourse(token,courses,userDetails,navigate,dispatch){
             throw new Error(orderResponse.data.message);
         }
 
+        // Local development bypass
+        if(orderResponse?.data?.data?.id?.startsWith("order_dummy")) {
+            toast.success("Simulated Payment Successful");
+            verifyPayment({
+                razorpay_order_id: orderResponse.data.data.id,
+                razorpay_payment_id: "dummy_payment",
+                razorpay_signature: "dummy_signature",
+                courses
+            }, token, navigate, dispatch);
+            return;
+        }
+
         const options={
-            key:process.env.RAZORPAY_KEY,
+            key:process.env.REACT_APP_RAZORPAY_KEY,
             currency:orderResponse?.data?.data.currency,
             amount:`${orderResponse?.data?.data?.amount}`,
             order_id:orderResponse?.data?.data.id,
-            name:"StudyNotion",
+            name:"Manthan",
             description:"Thank you for Purchasing the Course",
             image:rzpLogo,
             prefill:{

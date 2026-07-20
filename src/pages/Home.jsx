@@ -14,21 +14,8 @@ import HighlightText from "../components/core/HomePage/HighlightText"
 import InstructorSection from "../components/core/HomePage/InstructorSection"
 import LearningLanguageSection from "../components/core/HomePage/LearningLanguageSection"
 import TimelineSection from "../components/core/HomePage/Timeline"
-import { useEffect, useState } from "react"
-import ConfirmationModal from "../components/common/ConfirmationModal"
+
 function Home() {
-  
-  const [confirmationModal,setConfirmationModal]=useState(null);
-  useEffect(()=>{
-    setConfirmationModal({
-      text1: `Please star the repo  ⭐`,
-      text2: "Click proceed to go ahead",
-      btn1Text: "Proceed",
-      btn2Text: "Cancel",
-      btn1Handler: () => {window.location.href="https://github.com/ash956901/StudyNotion"},
-      btn2Handler: () => setConfirmationModal(null),
-    })
-  },[])
   return (
     <div>
       {/* Section 1 */}
@@ -171,7 +158,7 @@ function Home() {
             </div>
             <div className="flex flex-col items-start gap-10 lg:w-[40%]">
               <div className="text-[16px]">
-                The modern StudyNotion is the dictates its own terms. Today, to
+                The modern Manthan is the dictates its own terms. Today, to
                 be a competitive specialist requires more than professional
                 skills.
               </div>
@@ -204,12 +191,7 @@ function Home() {
       {/* Footer */}
       <Footer />
 
-       {
-        confirmationModal &&
-        <ConfirmationModal
-        modalData={confirmationModal} 
-       />
-      }
+
     </div>
   )
 }

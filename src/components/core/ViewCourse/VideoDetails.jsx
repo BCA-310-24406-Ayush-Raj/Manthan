@@ -41,7 +41,7 @@ const VideoDetails = () => {
           (data) => data._id === subSectionId
         )
         
-        if(filteredVideoData.length>0){
+        if(filteredVideoData?.length > 0){
             setVideoData(filteredVideoData[0])
             console.log("filteredVideoData:",filteredVideoData);
         }

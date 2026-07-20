@@ -3,7 +3,9 @@ const express=require("express");
 const app=express();
 require("mongoose")
 
-
+const dotenv=require("dotenv");
+//load all the config into dotenv instance
+dotenv.config();
 
 //Routes import
 const userRoutes=require("./routes/User");
@@ -17,9 +19,6 @@ const cookieParser=require("cookie-parser");
 const cors=require("cors");
 const {cloudinaryConnect}=require("./config/cloudinary");
 const fileUpload=require("express-fileupload");
-const dotenv=require("dotenv");
-//load all the config into dotenv instance
-dotenv.config();
 
 //PORT NO
 const PORT=process.env.PORT || 4000;
@@ -42,15 +41,16 @@ app.use(cookieParser());
 app.use(
   cors({
     //frontend url
-    origin:"https://study-notion-seven-nu.vercel.app",
+    origin: ["http://localhost:3000", "https://study-notion-seven-nu.vercel.app"],
     credentials:true,
   })
 );
 
+const os = require("os");
 app.use(
   fileUpload({
     useTempFiles:true,
-    tempFileDir:"/tmp",
+    tempFileDir: os.tmpdir(),
   })
 );
 

@@ -1,7 +1,7 @@
 const User=require('../models/User');
 const OTP=require('../models/OTP');
 const otpGenerator=require('otp-generator');
-const bcrypt=require('bcrypt');
+const bcrypt=require('bcryptjs');
 const Profile=require("../models/Profile");
 const jwt=require('jsonwebtoken');
 const mailSender=require('../utils/mailSender');
@@ -113,7 +113,6 @@ exports.signup= async(req,res)=>{
 
     //find most recent otp
     const recentOtp=await OTP.find({email}).sort({createdAt:-1}).limit(1); 
-    console.log(recentOtp[0].otp);
     console.log(otp);
 
     //validate otp
