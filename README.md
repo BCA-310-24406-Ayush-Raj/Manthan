@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # [StudyNotion - EdTech Platform](https://study-notion-seven-nu.vercel.app/)
 
 StudyNotion is a fully functional EdTech platform that enables users to create, consume, and rate educational content. The platform is built using the MERN stack, which includes ReactJS, NodeJS, MongoDB, and ExpressJS.
@@ -180,3 +181,7 @@ Contributions are welcome If you have any suggestions or find any issues, please
 - LinkedIn: [https://in.linkedin.com/in/ashutosh-kumar-170242189](https://in.linkedin.com/in/ashutosh-kumar-170242189)
 - Website: [Ashutosh Kumar](https://portfolio-five-rho-46.vercel.app/)
 
+=======
+# Manthan
+Manthan is a full-stack EdTech platform built on the MERN stack (MongoDB, Express.js, React.js, Node.js) designed to connect instructors and students by enabling course creation, consumption, and rating. It focuses on scalability, interactive learning, and modern features like secure authentication, payment integration, 
+>>>>>>> 573cd3689fc289ed18f76e2a12c72bef15371bdb
